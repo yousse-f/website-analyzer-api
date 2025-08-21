@@ -1,0 +1,18 @@
+# Website Analyzer API - Bandit Security Configuration
+# ===================================================
+
+[bandit]
+# Paths to exclude from security scanning
+exclude_dirs = ["tests", "venv", ".venv", "env"]
+
+# Skip certain security checks
+skips = [
+    # B101: Skip assert_used test (asserts are OK in tests)
+    "B101",
+]
+
+# Confidence levels: LOW, MEDIUM, HIGH
+confidence = "MEDIUM"
+
+# Report format
+format = "json"

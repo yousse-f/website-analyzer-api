@@ -1,0 +1,61 @@
+# Website Analyzer API - MyPy Configuration
+# =========================================
+
+[tool.mypy]
+# Python version and platform
+python_version = "3.11"
+platform = "linux"
+
+# Import discovery
+mypy_path = "app"
+packages = ["app"]
+
+# Output
+show_error_codes = true
+show_column_numbers = true
+show_error_context = true
+pretty = true
+color_output = true
+error_summary = true
+
+# Strictness
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+# Untyped definitions
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+
+# None and Optional
+no_implicit_optional = true
+strict_optional = true
+
+# Imports
+follow_imports = "normal"
+ignore_missing_imports = false
+no_silence_site_packages = true
+
+# Per-module options for external libraries
+[[tool.mypy.overrides]]
+module = [
+    "beautifulsoup4.*",
+    "bs4.*",
+    "validators.*",
+    "structlog.*",
+    "tenacity.*",
+]
+ignore_missing_imports = true
+
+# Test files - less strict
+[[tool.mypy.overrides]]
+module = "tests.*"
+ignore_errors = true
